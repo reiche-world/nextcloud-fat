@@ -31,7 +31,7 @@ jobs:
           user: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
           build_args: |
-            SOURCE_VERSION=${{ steps.set_version.outputs.source_version }}
+            SOURCE_VERSION=${{ env.SOURCE_VERSION }}
 
   create-release:
     name: Create Release
@@ -41,9 +41,9 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ needs.build-oci-image.outputs.source_version }}
-          name: Release ${{ needs.build-oci-image.outputs.source_version }}
+          tag_name: ${{ env.SOURCE_VERSION }}
+          name: Release ${{ env.SOURCE_VERSION }}
           body: |
-            Automatisches Release für ${{ needs.build-oci-image.outputs.source_version }}
+            Automated Release for ${{ env.SOURCE_VERSION }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
