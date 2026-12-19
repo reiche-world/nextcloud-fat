@@ -7,22 +7,21 @@ env:
   SOURCE_VERSION: 35.0.4-fpm-alpine
 
 on:
+  pull_request:
+    branches: [ "main" ]
   push:
     branches: [ "main" ]
-  workflow_dispatch:
 
 permissions:
   contents: read
-  issues: read
-  checks: write
-  pull-requests: write
 
 jobs:
-  build-oci-image:
-    name: Build OCI image
+  build-main:
+    name: Build and push OCI image
     runs-on: ubuntu-latest
-    outputs:
-      source_version: ${{ steps.set_version.outputs.source_version }}
+    permissions:
+      contents: read
+      packages: write
     steps:
       - uses: actions/checkout@v7
 
@@ -35,8 +34,11 @@ jobs:
 
   create-release:
     name: Create Release
-    needs: build-oci-image
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build-main
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
