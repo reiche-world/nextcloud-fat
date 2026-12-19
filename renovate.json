@@ -1,20 +1,16 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:base"
   ],
   "customManagers": [
     {
       "customType": "regex",
-      "fileMatch": [
-        "(^|/)Dockerfile$"
+      "managerFilePatterns": [
+        "/\\.ya?ml$/"
       ],
       "matchStrings": [
-        "ARG\\s+SOURCE_VERSION=(?<currentValue>[^\\s]+)"
-      ],
-      "depNameTemplate": "docker.io/library/nextcloud",
-      "datasourceTemplate": "docker",
-      "versioningTemplate": "docker"
+        "#\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)\\s*\\n\\s*[^\\n]*?:\\s*[\"']?(?<currentValue>[^\\s\"']+)"
+      ]
     }
   ]
 }
